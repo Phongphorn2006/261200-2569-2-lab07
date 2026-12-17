@@ -4,26 +4,27 @@ import java.util.Iterator;
 import java.util.Set;
 
 public class MySet<E> implements Set<E> {
-    private HashMap<E,Object> hashMap;
+    private final HashMap<E, Object> hashMap = new HashMap<>();
+    private final Object obj = new Object();
 
     @Override
     public int size() {
-        return 0;
+        return hashMap.size();
     }
 
     @Override
     public boolean isEmpty() {
-        return false;
+        return hashMap.isEmpty();
     }
 
     @Override
     public boolean contains(Object o) {
-        return false;
+        return hashMap.containsKey(o);
     }
 
     @Override
     public Iterator<E> iterator() {
-        return null;
+        return hashMap.keySet().iterator();
     }
 
     @Override
@@ -38,36 +39,50 @@ public class MySet<E> implements Set<E> {
 
     @Override
     public boolean add(E e) {
-        return false;
+        return hashMap.put(e,obj) == null;
     }
 
     @Override
     public boolean remove(Object o) {
-        return false;
+        return hashMap.remove(o) == obj;
     }
 
     @Override
     public boolean containsAll(Collection<?> c) {
-        return false;
+        return hashMap.keySet().containsAll(c);
     }
 
     @Override
     public boolean addAll(Collection<? extends E> c) {
-        return false;
+        boolean isAdd = false;
+        for (E eachOfC : c) {
+            if (add(eachOfC)) {
+                isAdd = true;
+            }
+        }
+        return isAdd;
     }
 
+    /**
+     * retainAll mean Intersection.
+     * */
     @Override
     public boolean retainAll(Collection<?> c) {
-        return false;
+        return hashMap.keySet().retainAll(c);
     }
 
     @Override
     public boolean removeAll(Collection<?> c) {
-        return false;
+        return hashMap.keySet().removeAll(c);
     }
 
     @Override
     public void clear() {
+        hashMap.clear();
+    }
 
+    @Override
+    public String toString() {
+        return hashMap.keySet().toString();
     }
 }
