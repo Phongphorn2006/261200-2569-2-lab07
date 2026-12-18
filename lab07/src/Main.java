@@ -28,7 +28,10 @@ void main() {
     A.removeAll(Arrays.asList(1, 50));
     IO.println("removeAll [1, 50]: " + A); // [10]
 
+    IO.println(" ss "+ A.iterator().next());
+
     // clear & isEmpty
     A.clear();
     IO.println("isEmpty: " + A.isEmpty()); // true
+
 }
