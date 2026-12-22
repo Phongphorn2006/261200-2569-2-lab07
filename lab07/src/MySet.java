@@ -7,6 +7,7 @@ public class MySet<E> implements Set<E> {
     private final HashMap<E, Object> hashMap = new HashMap<>();
     private final Object obj = new Object();
 
+
     @Override
     public int size() {
         return hashMap.size();
@@ -27,6 +28,7 @@ public class MySet<E> implements Set<E> {
         return hashMap.keySet().iterator();
     }
 
+    //lab08
     @Override
     public Object[] toArray() {
         return new Object[0];
@@ -35,6 +37,17 @@ public class MySet<E> implements Set<E> {
     @Override
     public <T> T[] toArray(T[] a) {
         return null;
+    }
+
+    @Override
+    public int hashCode(){
+        int hash = 0;
+        for (E eachKey : hashMap.keySet()){
+            if (eachKey != null){
+                hash = 31 * hash + eachKey.hashCode();
+            }
+        }
+        return hash;
     }
 
     @Override
@@ -85,4 +98,6 @@ public class MySet<E> implements Set<E> {
     public String toString() {
         return hashMap.keySet().toString();
     }
+
+
 }
